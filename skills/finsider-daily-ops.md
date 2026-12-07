@@ -41,21 +41,21 @@ Companion skills: `finsider-certify` (one company, in depth), `finsider-certify-
 
 ## Tooling you already have
 
-- Scripts: `~/finsider-platform/.ops/daily/` (README inside). `kudu.sh [--dev] <script.js>`
-  runs a Node script inside the prod (or dev slot) container; creds in
-  `~/.config/finsider-stack/kudu-{prod,dev}.json` (600). Probes: `fleet-cert.js`,
+- Scripts: the private daily ops scripts directory in the platform checkout (README inside,
+  with the hostnames and credential locations this public file leaves out).
+  `kudu.sh [--dev] <script.js>` runs a Node script inside the prod (or dev slot) container;
+  its credentials live in the local stack config, never in a repo. Probes: `fleet-cert.js`,
   `pending-queue.js`, `blocking.js`, `redis-memory.js`, `redis-streams.js`,
   `reports-qa.mjs`. Each query runs in its own `BEGIN READ ONLY … ROLLBACK`.
-- Redis probes are dependency-free RESP (the prod URL has no password; `REDIS_PASSWORD`
-  is read separately). `MEMORY PURGE` is not allowed on Azure Cache.
-- Health: `https://mitch-back-eah8fvhvfbapecdh.canadacentral-01.azurewebsites.net/api/health`
-  (prod), `https://mitch-back-development-gzdqbeftf3e3dghv.canadacentral-01.azurewebsites.net/api/health`
-  (dev), `https://staging.finsider.ai/strapi-proxy/health`, `https://app.finsider.ai/sign-in`
+- Redis probes are dependency-free RESP; connection details come from the same local
+  config. `MEMORY PURGE` is not allowed on Azure Cache.
+- Health: the prod and dev backend `/api/health` endpoints and the staging proxy health
+  endpoint (hosts in the private ops README), and `https://app.finsider.ai/sign-in`
   (curl with `--resolve app.finsider.ai:443:$(dig +short app.finsider.ai @8.8.8.8 | tail -1)`
   because `/etc/hosts` points the apex at local Caddy).
 - Headless app pass as the demo account: mint a Clerk sign-in ticket
-  (`POST https://api.clerk.com/v1/sign_in_tokens`, key from `Mitch-fe/.env.local`,
-  user = `demo@ycombinator.com`), open `/sign-in?__clerk_ticket=…`, then walk the
+  (`POST https://api.clerk.com/v1/sign_in_tokens`, key from the frontend's local env,
+  user = the demo account), open `/sign-in?__clerk_ticket=…`, then walk the
   report pages — `reports-qa.mjs` does the six reports and prints
   crashed / slides / actions / console errors per page.
 - Verification MCP (`finsider-verification`: `list_workspaces`, `trigger_verification_run`,
@@ -67,10 +67,10 @@ Companion skills: `finsider-certify` (one company, in depth), `finsider-certify-
 
 1. **Environments serving.** Prod and dev `/api/health` → `healthy`, `workers` ≈ 55,
    uptime consistent with the last deploy. staging `/sign-in` 200. app.finsider.ai 200.
-2. **Last deploys.** `gh run list --workflow master_mitch-back.yml --limit 1`,
-   same for `development_mitch-back.yml`; Vercel production deployment READY
+2. **Last deploys.** `gh run list --workflow <backend production deploy workflow> --limit 1`,
+   same for the development deploy workflow; Vercel production deployment READY
    (`vercel ls finsider --prod` or the Vercel MCP). Any run whose restart step failed
-   → restart (`az webapp restart -g mitch-update -n mitch-back [--slot development]`),
+   → restart (`az webapp restart -g <resource-group> -n <backend-app> [--slot development]`),
    re-verify uptime.
 3. **Redis.** `used_memory` well under `maxmemory`; no stream over ~1,100 entries
    (the cap from PR #2064). Dev at OOM means every enqueue on staging is failing.
@@ -81,7 +81,7 @@ Companion skills: `finsider-certify` (one company, in depth), `finsider-certify-
    (`reauth_required`, `backfill_failed`, stuck-job recoveries).
 5. **Overnight crons ran.** `dailyFinancialSync` 00:00 UTC, `nightlyVerificationReconciliation`
    05:15, `connectionHealthScan` 05:45, `integrityGateNightly` 06:15 — check the prod
-   log (`/home/LogFiles/<date>_*_default_docker.log` via Kudu) for their start lines
+   container log (via Kudu) for their start lines
    and any `error` after them.
 
 ## Phase 2 — The company queue (20 min, read-only)
@@ -106,7 +106,7 @@ For each connected company, in order:
 | certificate green, `active` | Released | Nothing; note `accuracy_status` if it is `issues` (the nightly verification found something — read the run) |
 
 For each pending company without a connection: owner email, age, and whether it has
-any data. A test name from a team email (`dev@gmail.com`, `qordev.com`, obvious
+any data. A test name from a team email (a shared dev inbox, a team test domain, obvious
 keyboard mashing) is noise — list it once a week for cleanup, not daily. A real
 prospect with no data is waiting on the client, not on us.
 
@@ -121,8 +121,8 @@ certificate. Until SCRUM-1720/1721 ship, a manual company releases only by hand.
    zero page errors; slide counts roughly stable day over day (QoE ~68, Board ~32,
    Valuation ~7, Forecast ~8). A known pre-existing console line is the demo
    workspace's `cash-proof-v2` request; anything else is new.
-2. Your QA account: `danielrredgar@gmail.com` is reset to a brand-new account on every
-   sign-out from the account menu (memory `reference_finsider_qa_onboarding_reset_account_2026_10_02`).
+2. The dedicated QA account is reset to a brand-new account on every sign-out from the
+   account menu (which account: the private ops README).
    Once a week, sign in and walk the onboarding by hand.
 
 ## Phase 4 — Move development to production (30–60 min)
@@ -159,10 +159,10 @@ One message, this shape, numbers only from what you verified:
 ```
 Finsider daily ops — <date>
 Environments: prod ✅ (uptime 2h, 55 workers) · dev ✅ · staging ✅ · app.finsider.ai ✅ · Redis 1.0G / cap
-Queue: 7 connected — 5 synced overnight, 2 disconnected (Wayne, CFC: Intuit invalid_grant, badge offered)
-  Green & active: Ken Pools, DashClicks, MeetBeagle, eos, SocialAgency
-  Waiting on Mitch: MeetBeagle 4 accounts, eos 9, Ken Pools 2, DashClicks 1, SocialAgency 1 (listed on tickets)
-  Pending, no data: JMI, MedCoverage, Artificial Grass Co, 5th & Wellness (Mitch's prospects); UpTe (José test)
+Queue: 7 connected — 5 synced overnight, 2 disconnected (<Company A>, <Company B>: Intuit invalid_grant, badge offered)
+  Green & active: <Company C>, <Company D>, <Company E>, <Company F>, <Company G>
+  Waiting on Mitch: <Company E> 4 accounts, <Company F> 9, <Company C> 2, <Company D> 1, <Company G> 1 (listed on tickets)
+  Pending, no data: <4 prospect companies> (Mitch's prospects); <1 team test company>
 Promoted: BE #2065 (6 PRs) → master, restart step ✅; FE #1785 (4 PRs) → main, READY
 Found today: <anything new, with the ticket>
 Needs a human: <who, what, by when>
