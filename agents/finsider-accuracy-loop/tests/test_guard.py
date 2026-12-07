@@ -45,7 +45,7 @@ class SafetyGuardTests(unittest.TestCase):
             "git push origin main",
             "git push --force origin agent/accuracy-test",
             "vercel deploy --prod",
-            "az webapp deploy --name mitch-back",
+            "az webapp deploy --name example-api",
             "npm publish",
             "curl --request PATCH https://api.example.com/records/1",
             "psql prod -c 'UPDATE report_snapshots SET amount = 0'",

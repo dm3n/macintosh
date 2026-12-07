@@ -28,7 +28,7 @@ def contract(action="proof"):
         "work_kind": work_kind,
         "target_repo": "finsider-backend" if action == "code" else None,
         "domain": "api_ui_and_export_parity",
-        "workspace_names": ["FusionTek (ws129)"],
+        "workspace_names": ["Example Co (ws129)"],
         "root_cause_hypothesis": "The served surface may not share one source.",
         "baseline_mismatch_count": 1,
         "target_mismatch_count": 0,
