@@ -23,17 +23,17 @@ Companion skills: `finsider-certify` (one company, in depth), `finsider-certify-
    that goes through `finsider-certify` with its own sign-offs.
 2. **The verdict is the product's.** Certificates come from `qbo_certification_runs`
    written by the pipeline or the daily sync, and the release decision is
-   `decideAutoActivation` (Mitch-be `src/api/workspace/services/onboarding-activation.js`).
+   `decideAutoActivation` (finsider-backend `src/api/workspace/services/onboarding-activation.js`).
    If a company is green there and still pending, something in that function's
    reason list is holding it; read the reason, do not override it.
 3. **Mitch is the CPA.** Anything that holds a release on `classifications_need_review`
    is his: list the accounts, do not classify them. Anything that moves a customer
-   number is a Plain English block to him (`Mitch-be/agent-docs/PLAIN-ENGLISH-BLOCK.md`).
+   number is a Plain English block to him (`finsider-backend/agent-docs/PLAIN-ENGLISH-BLOCK.md`).
 4. **A deploy is live when `/api/health` uptime is younger than the deploy.** Never
    when the workflow is green. The restart step (PR #2062) now does this itself and
    fails the job if not; if that step failed, restart by hand and say so.
 5. **One promotion PR per repo per pass, dev → prod, never a hotfix straight to the
-   production branch.** Mitch-be: `development → master`. Mitch-fe: `development → main`.
+   production branch.** finsider-backend (formerly Mitch-be): `development → master`. finsider-frontend (replaces the archived Mitch-fe): `development → main`.
    Backend first when the frontend reads a new route.
 6. **Everything the team must act on lands on the Jira board** (active sprint from
    `/rest/agile/1.0/board/1/sprint?state=active`, field `customfield_10020`; statuses
@@ -132,11 +132,11 @@ certificate. Until SCRUM-1720/1721 ship, a manual company releases only by hand.
    development (`main` / `master` ahead of development = a hotfix went around the
    policy; back-merge first, never cherry-pick).
 2. **QA on a clean checkout of development** (worktree, `node_modules` symlinked):
-   - Mitch-be: `TZ=UTC QOE_DATABASE_TESTS=1 QOE_TEST_DATABASE_URL=postgres://127.0.0.1:5432/qoe_test ACCURACY_GENERATION_TEST_DATABASE_URL=… DATAROOM_TEST_DATABASE_URL=… MANUAL_UPLOAD_PROVENANCE_TEST_DATABASE_URL=… npm test`
+   - finsider-backend: `TZ=UTC QOE_DATABASE_TESTS=1 QOE_TEST_DATABASE_URL=postgres://127.0.0.1:5432/qoe_test ACCURACY_GENERATION_TEST_DATABASE_URL=… DATAROOM_TEST_DATABASE_URL=… MANUAL_UPLOAD_PROVENANCE_TEST_DATABASE_URL=… npm test`
      with Node 20 (`/opt/homebrew/opt/node@20/bin`). A failure that is `Cannot find module`
      for a dependency new on development is the stale local `node_modules`, not code.
-   - Mitch-fe: `npx tsc --noEmit` and `CI=1 npm test`. `drill-down-footing-notice`
-     fails on main too (pre-existing).
+   - finsider-frontend (pnpm): `pnpm exec tsc --noEmit`, `pnpm lint`, and the `node --test`
+     suites listed in its `.github/workflows/ci.yml`.
    - Review migrations, schema.json changes (never a Strapi-managed column name), new
      dependencies, cron changes (a cron that ships off ships silent).
    - Dev slot: deployed on the development head, restarted, healthy, new routes answer.
