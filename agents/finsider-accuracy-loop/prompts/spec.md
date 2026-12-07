@@ -85,7 +85,7 @@ deploy-blocked and name the blocking PRs. Then stop. That is a valid, honest cyc
 
 CORRECTION (2026-08-08, second pass): an earlier version of this rule told you to emit a
 `proof` contract in that situation. That was wrong and it contradicted the re-measurement rule
-below — ws162 Mizrahi was re-measured FOUR times (runs 558, 561, 567, 569) for byte-identical
+below — one workspace was re-measured FOUR times in a row for byte-identical
 findings because of it. When the cycle is deploy-blocked, **do not contract a proof that
 re-runs a verification**. Cite the EXISTING baseline evidence IDs you already hold. A new run
 against undeployed code cannot produce new information, and each one costs a real verification

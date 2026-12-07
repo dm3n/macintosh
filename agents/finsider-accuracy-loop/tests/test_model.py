@@ -76,7 +76,7 @@ def complete_sweep(sweep_id, observed_at="2026-08-06T22:00:00Z"):
         "workspace_roster": [
             {
                 "workspace_id": "ws129",
-                "name": "FusionTek",
+                "name": "Example Co",
                 "lifecycle": "active",
                 "included": True,
                 "latest_sync_at": "2026-08-06T21:00:00Z",

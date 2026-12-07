@@ -34,7 +34,7 @@ class Worktree:
 REPOSITORIES = {
     "finsider-backend": Repo("/Users/dm3n/finsider-platform/finsider-backend", "development"),
     "finsider-frontend": Repo("/Users/dm3n/finsider-platform/finsider-frontend", "development"),
-    "AI-Agents-CFO": Repo("/Users/dm3n/finsider-platform/AI-Agents-CFO", "main"),
+    "AI-Agents-CFO": Repo("/Users/dm3n/finsider-platform/AI-Agents-CFO", "development"),
     "finsider-excel-agent": Repo(
         "/Users/dm3n/finsider-platform/finsider-excel-agent", "main"
     ),
