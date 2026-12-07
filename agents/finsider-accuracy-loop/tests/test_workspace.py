@@ -9,6 +9,7 @@ PACKAGE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PACKAGE_ROOT)
 
 from accuracy_loop.workspace import (  # noqa: E402
+    REPOSITORIES,
     Repo,
     create_worktree,
     inspect_worktree,
@@ -67,6 +68,9 @@ class WorktreeTests(unittest.TestCase):
             worktree.path.startswith(os.path.realpath(os.path.join(self.runtime, "worktrees")))
         )
         self.assertEqual(worktree.base_branch, "development")
+
+    def test_ai_agents_cfo_prs_target_development_not_main(self):
+        self.assertEqual(REPOSITORIES["AI-Agents-CFO"].base_branch, "development")
 
     def test_crash_resume_reuses_matching_worktree(self):
         first = create_worktree(

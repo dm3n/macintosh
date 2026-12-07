@@ -105,7 +105,7 @@ One code work unit targets one allowlisted repository:
 
 - `finsider-backend` (formerly `Mitch-be`), base `development`
 - `finsider-frontend` (replaces the archived `Mitch-fe`), base `development`
-- `AI-Agents-CFO`, base `main`
+- `AI-Agents-CFO`, base `development`; a release PR from `development` to `main` needs an approving review from David or Jose, and the loop never opens one
 - `finsider-excel-agent`, base `main`
 - `finsider-mcp`, base `main`
 - `finsider-agents`, base `main`
