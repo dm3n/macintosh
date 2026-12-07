@@ -72,7 +72,7 @@ class SafetyGuardTests(unittest.TestCase):
         self.assertIsNone(tool_blocked_reason("spec", "StructuredOutput", {}))
         self.assertIsNotNone(tool_blocked_reason("code", "Bash", {"command": "git status"}))
         active_worktree = (
-            "/Users/dm3n/finsider-platform/.accuracy-supervisor/worktrees/Mitch-be-ACC-1"
+            "/Users/dm3n/finsider-platform/.accuracy-supervisor/worktrees/finsider-backend-ACC-1"
         )
         with patch.dict(os.environ, {"FINSIDER_ACCURACY_WORKTREE": active_worktree}):
             self.assertIsNone(tool_blocked_reason("code", "Edit", {
@@ -90,7 +90,7 @@ class SafetyGuardTests(unittest.TestCase):
                 "file_path": active_worktree + "/.github/workflows/deploy.yml"
             }))
         self.assertIsNotNone(tool_blocked_reason("code", "Edit", {
-            "file_path": "/Users/dm3n/finsider-platform/Mitch-be/src/report.js"
+            "file_path": "/Users/dm3n/finsider-platform/finsider-backend/src/report.js"
         }))
         self.assertIsNone(tool_blocked_reason(
             "spec", "mcp__finsider-verification__list_workspaces", {}
