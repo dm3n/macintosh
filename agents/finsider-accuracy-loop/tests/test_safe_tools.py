@@ -110,15 +110,15 @@ class SafeToolTests(unittest.TestCase):
         self.assertTrue(_path_is_forbidden(".github/workflows/deploy.yml"))
         self.assertTrue(_path_is_forbidden("infra/production.tf"))
         self.assertFalse(_path_is_forbidden("src/reports/cash-proof.js"))
-        with patch("accuracy_loop.safe_tools._cwd", return_value="/Users/dm3n/finsider-platform/Mitch-be"):
+        with patch("accuracy_loop.safe_tools._cwd", return_value="/Users/dm3n/finsider-platform/finsider-backend"):
             with self.assertRaises(ValueError):
                 _delivery_cwd()
 
-    @patch("accuracy_loop.safe_tools._repository_name", return_value="Mitch-be")
+    @patch("accuracy_loop.safe_tools._repository_name", return_value="finsider-backend")
     @patch("accuracy_loop.safe_tools._branch", return_value="agent/accuracy-acc-1")
     @patch(
         "accuracy_loop.safe_tools._delivery_cwd",
-        return_value="/Users/dm3n/finsider-platform/.accuracy-supervisor/worktrees/Mitch-be-ACC-1",
+        return_value="/Users/dm3n/finsider-platform/.accuracy-supervisor/worktrees/finsider-backend-ACC-1",
     )
     def test_pr_tool_requires_cpa_title_and_plain_english_block(
         self, _cwd_mock, _branch_mock, _repo_mock
