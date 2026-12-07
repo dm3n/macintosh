@@ -17,8 +17,8 @@ ALLOWED_ROOTS = (
 )
 DELIVERY_ROOT = "/Users/dm3n/finsider-platform/.accuracy-supervisor/worktrees"
 ALLOWED_BASES = {
-    "Mitch-be": "development",
-    "Mitch-fe": "development",
+    "finsider-backend": "development",
+    "finsider-frontend": "development",
     "AI-Agents-CFO": "main",
     "finsider-excel-agent": "main",
     "finsider-mcp": "main",

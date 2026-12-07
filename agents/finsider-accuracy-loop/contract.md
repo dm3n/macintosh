@@ -103,12 +103,14 @@ Required transaction layers are exactly `original`, `adjusted`, and `bridge`. Re
 
 One code work unit targets one allowlisted repository:
 
-- `Mitch-be`, base `development`
-- `Mitch-fe`, base `development`
+- `finsider-backend` (formerly `Mitch-be`), base `development`
+- `finsider-frontend` (replaces the archived `Mitch-fe`), base `development`
 - `AI-Agents-CFO`, base `main`
 - `finsider-excel-agent`, base `main`
 - `finsider-mcp`, base `main`
 - `finsider-agents`, base `main`
+
+For `finsider-backend` and `finsider-frontend`, `development` deploys to staging; production ships only through a human-approved release PR (`development` -> `master` for the backend, `development` -> `main` for the frontend). The loop never opens or merges a release PR.
 
 Read each repository's `AGENTS.md`, `DOMAIN.md`, architecture documents, and local test commands before acting. Backend tests run on Node 20. Never run a production build while the Finsider frontend dev server is active.
 

@@ -26,7 +26,7 @@ def contract(action="proof"):
         "title": "Prove report parity",
         "action": action,
         "work_kind": work_kind,
-        "target_repo": "Mitch-be" if action == "code" else None,
+        "target_repo": "finsider-backend" if action == "code" else None,
         "domain": "api_ui_and_export_parity",
         "workspace_names": ["FusionTek (ws129)"],
         "root_cause_hypothesis": "The served surface may not share one source.",
@@ -124,11 +124,11 @@ def delivered_code_result():
     result.update({
         "branch": "agent/accuracy-acc-100-prove-report-parity",
         "commit": "0123456789abcdef",
-        "pr_url": "https://github.com/dm3n/Mitch-be/pull/9999",
+        "pr_url": "https://github.com/finsider-ai/finsider-backend/pull/9999",
         "receipts": [{
             "kind": "pull_request",
             "id": "9999",
-            "url": "https://github.com/dm3n/Mitch-be/pull/9999",
+            "url": "https://github.com/finsider-ai/finsider-backend/pull/9999",
             "status": "open",
         }],
     })
@@ -199,8 +199,8 @@ class SupervisorTests(unittest.TestCase):
         self.fake_worktree_path = os.path.join(self.root, "worktree")
         os.makedirs(self.fake_worktree_path)
         self.fake_worktree = Worktree(
-            "Mitch-be",
-            os.path.join(self.finsider, "Mitch-be"),
+            "finsider-backend",
+            os.path.join(self.finsider, "finsider-backend"),
             "development",
             "agent/accuracy-acc-100",
             self.fake_worktree_path,

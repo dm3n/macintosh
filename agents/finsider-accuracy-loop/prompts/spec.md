@@ -72,7 +72,7 @@ Work on the actual application until every ingested Railz value and every custom
 Two failures kept repeating because this file never said what to do when the queue is empty.
 
 **1. `target_repo` must be one of these EXACT strings, or the contract is rejected:**
-`Mitch-be`, `Mitch-fe`, `AI-Agents-CFO`, `finsider-excel-agent`, `finsider-mcp`, `finsider-agents`.
+`finsider-backend`, `finsider-frontend`, `AI-Agents-CFO`, `finsider-excel-agent`, `finsider-mcp`, `finsider-agents`.
 Anything else — a path, a repo that merely exists on disk, a guess — fails validation with
 "code contract target repository is not allowlisted". A `code` action REQUIRES one of these.
 `operations` and `proof` actions REQUIRE `target_repo: null`; setting it fails validation too.
